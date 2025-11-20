@@ -41,13 +41,17 @@ targets:
         default: false
     presets:
       name_prefix: '[testing] '
+      artifacts_dynamic_version: true
     workspace:
       host: https://adb-355623402624526.6.azuredatabricks.net
-      # We explicitly deploy to /Workspace/Users/dimitar@cosmosthrace.com to make sure we only have a single copy.
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     permissions:
-      - user_name: dimitar@cosmosthrace.com
+      - service_principal_name: 381d1860-517e-44cd-91c5-747de74a689f
         level: CAN_MANAGE
+      - group_name: users 
+        level: CAN_MANAGE
+    run_as:
+      service_principal_name: 381d1860-517e-44cd-91c5-747de74a689f
 
   prod:
     mode: production
@@ -61,5 +65,9 @@ targets:
       # We explicitly deploy to /Workspace/Users/dimitar@cosmosthrace.com to make sure we only have a single copy.
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     permissions:
-      - user_name: dimitar@cosmosthrace.com
+      - service_principal_name: 381d1860-517e-44cd-91c5-747de74a689f
         level: CAN_MANAGE
+      - group_name: users 
+        level: CAN_MANAGE
+    run_as:
+      service_principal_name: 381d1860-517e-44cd-91c5-747de74a689f
