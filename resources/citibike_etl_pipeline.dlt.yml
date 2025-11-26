@@ -9,9 +9,11 @@ resources:
           aws_attributes: {}
           driver_node_type_id: Standard_D4s_v3
           num_workers: 0
-          autoscale:
-            min_workers: 0
-            max_workers: 0
+          spark_conf:
+            spark.databricks.cluster.profile: singleNode
+            spark.master: local[*]
+          custom_tags:
+            ResourceClass: SingleNode
       libraries:
         - glob:
             include: ../citibike_etl/dlt/**
