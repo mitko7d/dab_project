@@ -48,3 +48,6 @@ resources:
           new_cluster: "${var.d4s_v3_sn}"
       queue:
         enabled: true
+      schedule:
+        quartz_cron_expression: "0 0 12 * * ?"
+        timezone_id: "Europe/London"
